@@ -1,0 +1,248 @@
+{
+  "vector_scale": [
+    {
+      "n": 1000,
+      "dim": 384,
+      "raw_mb": 1.5,
+      "exact_per_query_ms": 0.055,
+      "nlist": 31,
+      "ivf": {
+        "nprobe1": {
+          "recall@10": 0.41,
+          "per_query_ms": 0.019
+        },
+        "nprobe4": {
+          "recall@10": 0.624,
+          "per_query_ms": 0.036
+        },
+        "nprobe16": {
+          "recall@10": 0.864,
+          "per_query_ms": 0.099
+        }
+      }
+    },
+    {
+      "n": 10000,
+      "dim": 384,
+      "raw_mb": 15.4,
+      "exact_per_query_ms": 0.146,
+      "nlist": 100,
+      "ivf": {
+        "nprobe1": {
+          "recall@10": 0.894,
+          "per_query_ms": 0.038
+        },
+        "nprobe4": {
+          "recall@10": 0.994,
+          "per_query_ms": 0.083
+        },
+        "nprobe16": {
+          "recall@10": 0.996,
+          "per_query_ms": 0.255
+        }
+      }
+    },
+    {
+      "n": 50000,
+      "dim": 384,
+      "raw_mb": 76.8,
+      "exact_per_query_ms": 7.639,
+      "nlist": 223,
+      "ivf": {
+        "nprobe1": {
+          "recall@10": 0.48,
+          "per_query_ms": 0.098
+        },
+        "nprobe4": {
+          "recall@10": 0.982,
+          "per_query_ms": 0.24
+        },
+        "nprobe16": {
+          "recall@10": 0.998,
+          "per_query_ms": 8.851
+        }
+      }
+    },
+    {
+      "n": 100000,
+      "dim": 384,
+      "raw_mb": 153.6,
+      "exact_per_query_ms": 10.032,
+      "nlist": 316,
+      "ivf": {
+        "nprobe1": {
+          "recall@10": 0.332,
+          "per_query_ms": 0.124
+        },
+        "nprobe4": {
+          "recall@10": 0.864,
+          "per_query_ms": 0.374
+        },
+        "nprobe16": {
+          "recall@10": 1.0,
+          "per_query_ms": 1.074
+        }
+      }
+    },
+    {
+      "n": 200000,
+      "dim": 384,
+      "raw_mb": 307.2,
+      "exact_per_query_ms": 19.632,
+      "nlist": 447,
+      "ivf": {
+        "nprobe1": {
+          "recall@10": 0.22,
+          "per_query_ms": 0.28
+        },
+        "nprobe4": {
+          "recall@10": 0.696,
+          "per_query_ms": 0.467
+        },
+        "nprobe16": {
+          "recall@10": 0.998,
+          "per_query_ms": 7.981
+        }
+      }
+    }
+  ],
+  "filtered_search": [
+    {
+      "selectivity": 0.5,
+      "postfilter_top40_avg_kept": 20.06,
+      "iterative_scan_avg_candidates_to_get_10": 19.2
+    },
+    {
+      "selectivity": 0.1,
+      "postfilter_top40_avg_kept": 3.46,
+      "iterative_scan_avg_candidates_to_get_10": 102.7
+    },
+    {
+      "selectivity": 0.01,
+      "postfilter_top40_avg_kept": 0.38,
+      "iterative_scan_avg_candidates_to_get_10": 977.9
+    },
+    {
+      "selectivity": 0.001,
+      "postfilter_top40_avg_kept": 0.06,
+      "iterative_scan_avg_candidates_to_get_10": 10522.1
+    }
+  ],
+  "sqlite": {
+    "nodes": 20000,
+    "edges": 100000,
+    "insert_120k_rows_s": 0.124,
+    "join_aggregate": {
+      "p50_ms": 2.191,
+      "p95_ms": 2.686
+    },
+    "traversal": {
+      "depth1": {
+        "avg_reached": 6.1,
+        "sqlite_cte_per_query_ms": 0.015,
+        "adjacency_bfs_per_query_ms": 0.002
+      },
+      "depth2": {
+        "avg_reached": 31.2,
+        "sqlite_cte_per_query_ms": 0.049,
+        "adjacency_bfs_per_query_ms": 0.007
+      },
+      "depth3": {
+        "avg_reached": 153.2,
+        "sqlite_cte_per_query_ms": 0.246,
+        "adjacency_bfs_per_query_ms": 0.034
+      },
+      "depth4": {
+        "avg_reached": 744.8,
+        "sqlite_cte_per_query_ms": 1.6,
+        "adjacency_bfs_per_query_ms": 0.18
+      }
+    }
+  },
+  "storage": [
+    {
+      "vectors": 10000,
+      "dim": 384,
+      "float32_gb": 0.015,
+      "float16_gb": 0.008,
+      "int8_gb": 0.004
+    },
+    {
+      "vectors": 10000,
+      "dim": 768,
+      "float32_gb": 0.031,
+      "float16_gb": 0.015,
+      "int8_gb": 0.008
+    },
+    {
+      "vectors": 10000,
+      "dim": 1536,
+      "float32_gb": 0.061,
+      "float16_gb": 0.031,
+      "int8_gb": 0.015
+    },
+    {
+      "vectors": 100000,
+      "dim": 384,
+      "float32_gb": 0.154,
+      "float16_gb": 0.077,
+      "int8_gb": 0.038
+    },
+    {
+      "vectors": 100000,
+      "dim": 768,
+      "float32_gb": 0.307,
+      "float16_gb": 0.154,
+      "int8_gb": 0.077
+    },
+    {
+      "vectors": 100000,
+      "dim": 1536,
+      "float32_gb": 0.614,
+      "float16_gb": 0.307,
+      "int8_gb": 0.154
+    },
+    {
+      "vectors": 1000000,
+      "dim": 384,
+      "float32_gb": 1.536,
+      "float16_gb": 0.768,
+      "int8_gb": 0.384
+    },
+    {
+      "vectors": 1000000,
+      "dim": 768,
+      "float32_gb": 3.072,
+      "float16_gb": 1.536,
+      "int8_gb": 0.768
+    },
+    {
+      "vectors": 1000000,
+      "dim": 1536,
+      "float32_gb": 6.144,
+      "float16_gb": 3.072,
+      "int8_gb": 1.536
+    },
+    {
+      "vectors": 10000000,
+      "dim": 384,
+      "float32_gb": 15.36,
+      "float16_gb": 7.68,
+      "int8_gb": 3.84
+    },
+    {
+      "vectors": 10000000,
+      "dim": 768,
+      "float32_gb": 30.72,
+      "float16_gb": 15.36,
+      "int8_gb": 7.68
+    },
+    {
+      "vectors": 10000000,
+      "dim": 1536,
+      "float32_gb": 61.44,
+      "float16_gb": 30.72,
+      "int8_gb": 15.36
+    }
+  ]
+}
